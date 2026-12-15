@@ -12,18 +12,23 @@
 <meta property="og:title" content="Abby Neff — beauty made simple">
 <meta property="og:description" content="Model and beauty creator, represented by Wilhelmina. Beauty made simple.">
 <meta property="og:url" content="https://abbyneff.co/">
-<meta property="og:image" content="https://abbyneff.co/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://abbyneff.co/og.jpg?v=2">
+<meta property="og:image:secure_url" content="https://abbyneff.co/og.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Abby Neff, beauty made simple">
+<meta property="og:image:alt" content="Abby Neff, model and beauty creator">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Abby Neff — beauty made simple">
 <meta name="twitter:description" content="Model and beauty creator, represented by Wilhelmina. Beauty made simple.">
-<meta name="twitter:image" content="https://abbyneff.co/og.jpg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="twitter:image" content="https://abbyneff.co/og.jpg?v=2">
+<meta name="twitter:image:alt" content="Abby Neff, model and beauty creator">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Abby Neff">
 <link rel="preload" href="/assets/fonts/bodoni-display-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -70,7 +75,7 @@ h1 em,h2 em,h3 em{font:inherit;color:inherit;letter-spacing:inherit}
 .load small{display:block;margin-top:10px;font-family:var(--hand);font-size:22px;color:var(--clay)}
 
 /* nav */
-.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px -12px rgba(90,50,30,.35);transition:transform .5s var(--ease)}
+.nav{position:fixed;top:12px;left:50%;width:max-content;max-width:calc(100vw - 20px);transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px -12px rgba(90,50,30,.35);transition:transform .5s var(--ease)}
 .nav.hide{transform:translate(-50%,-140%)}
 .nav .me{display:flex;align-items:center;gap:8px;padding:2px 12px 2px 2px;text-decoration:none;font-weight:700;font-size:14px}
 .nav .me img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--honey)}
@@ -94,7 +99,7 @@ h1 em,h2 em,h3 em{font:inherit;color:inherit;letter-spacing:inherit}
 .hero.dusk .htext p,.hero.dusk .proof{color:rgba(251,246,239,.75)}
 .hero.dusk .proof span{border-color:rgba(251,246,239,.3)}
 .htext h1,.htext p,.proof{transition:color 1.6s}
-.ghost{position:absolute;left:0;right:0;bottom:24vh;z-index:3;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(90px,15vw,280px);line-height:.8;color:rgba(255,248,240,.38);letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
+.ghost{display:none;position:absolute;left:0;right:0;bottom:24vh;z-index:3;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(90px,15vw,280px);line-height:.8;color:rgba(255,248,240,.38);letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
 .mote{position:absolute;inset:0;z-index:8;pointer-events:none;width:100%;height:100%}
 .her{position:absolute;left:58%;bottom:0;width:min(86vh,54vw);transform:translateX(-50%);z-index:6;pointer-events:none}
 .her img{width:100%;filter:drop-shadow(0 30px 60px rgba(80,45,30,.32))}
@@ -240,7 +245,7 @@ html:not(.anim) .fyp .pin{height:auto;grid-template-columns:minmax(0,1fr);paddin
 .letter .th .play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:24px;color:var(--clay);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .4s var(--spring)}
 .letter .th:hover .play{transform:scale(1.12)}
 .letter .meta{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:0 0 16px}
-.letter h3{font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:1;font-size:clamp(30px,3.4vw,50px);margin:0 0 12px}
+.letter h3{font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:1.04;font-size:clamp(28px,2.7vw,42px);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
 .letter p{margin:0 0 22px;color:var(--ink2);max-width:46ch}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--clay);color:#fff;text-decoration:none;font-weight:700;padding:15px 22px;border-radius:99px;box-shadow:0 14px 30px -14px rgba(162,81,58,.8);transition:transform .35s var(--spring),background .3s;white-space:nowrap;border:0;cursor:pointer}
 .btn:hover{transform:scale(1.05);background:var(--clay2)}
@@ -259,7 +264,7 @@ html:not(.anim) .fyp .pin{height:auto;grid-template-columns:minmax(0,1fr);paddin
 .club .row,.shop .row{position:relative;display:flex;gap:10px;flex-wrap:wrap}
 
 /* collab */
-.collab{background:var(--pine);color:#fff;border-radius:44px 44px 0 0;margin:0 10px;padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(90px,11vw,150px);position:relative;overflow:hidden}
+.collab{background:var(--pine);color:#fff;border-radius:44px 44px 0 0;margin:0 10px;padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(56px,7vw,110px);position:relative;overflow:hidden}
 .collab::before{content:"";position:absolute;right:-20vw;top:-20vw;width:60vw;height:60vw;background:radial-gradient(circle,rgba(243,213,154,.14),transparent 60%);pointer-events:none}
 .collab p.sub{color:#C9CFBF;max-width:48ch;margin:22px 0 0}
 .kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(40px,6vw,70px);border-top:1px solid #56634F;border-bottom:1px solid #56634F}
@@ -316,7 +321,9 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   .her{width:min(122vw,62vh);left:56%}
   .ghost{bottom:30vh;font-size:30vw}
   .ch{font-size:13.5px;padding:9px 14px}
-  .chat{width:min(300px,80vw)}
+  .chat{width:min(300px,78vw)}
+  .chat .bub{font-size:14px;padding:12px 14px;line-height:1.38}
+  .chat .bub a{margin-top:6px}
   .p2{display:none}
   .p1{top:auto;bottom:30vh;right:10px;width:90px;transform:rotate(9deg);padding:6px 6px 26px}
   .p1 b{font-size:15px}
@@ -334,6 +341,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   .kit div:nth-child(n+3){border-top:1px solid #45523F}
   .socials{grid-template-columns:repeat(2,minmax(0,1fr))}
   .letter{grid-template-columns:minmax(0,1fr)}
+  .letter h3{-webkit-line-clamp:4}
   .two{grid-template-columns:minmax(0,1fr)}
   .duo{grid-template-columns:repeat(2,minmax(0,1fr))}
   .book .box{grid-template-columns:minmax(0,1fr)}
@@ -431,7 +439,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   <div class="letter" id="latest">
     <a class="th" id="lth" href="https://www.youtube.com/watch?v=ysK0EMspijo" target="_blank" rel="noopener" aria-label="Watch her latest video on YouTube"><img id="limg" src="assets/yt_ysK0EMspijo.webp" alt="" width="640" height="360" loading="lazy"><span class="play">▶</span></a>
     <div>
-      <h3 id="lt">No Makeup Makeup Holiday Glam // How To Feel Hot During Winter Uglies</h3>
+      <h3 id="lt">No Makeup Makeup Holiday Glam: How To Feel Hot During Winter Uglies</h3>
       <span class="meta" id="lk">Her latest on YouTube</span>
       <p id="lp">Long-form tutorials, honest reviews and vlogs, every Sunday. Grab a coffee, it's a whole routine.</p>
       <a class="btn" id="lb" href="https://www.youtube.com/watch?v=ysK0EMspijo" target="_blank" rel="noopener">watch on youtube ↗</a>
@@ -531,7 +539,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   layout(); addEventListener('resize', layout);
   let ct;
   const ask = i => { const c = CH[i]; $$('.ch', cWrap).forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-    if (mob()) { chat.style.left = '50%'; chat.style.top = '36%'; chat.style.transform = 'translateX(-50%)'; }
+    if (mob()) { chat.style.left = '50%'; chat.style.top = '33%'; chat.style.transform = 'translateX(-50%)'; }
     else { chat.style.transform = 'none'; chat.style.left = '64%'; chat.style.top = '14%'; }
     chat.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>'; clearTimeout(ct);
     ct = setTimeout(() => { chat.innerHTML = `<div class="bub"><div class="who"><img src="assets/avatar.webp" alt="">abby · now</div>${c.a}<br>${c.go ? `<a href="${c.go}" data-jump>take me there →</a>` : `<a href="${c.l}" target="_blank" rel="noopener">${c.lt}</a>`}</div>`; if (motion) gsap.from('.bub', { scale: .6, y: 12, opacity: 0, transformOrigin: '0% 100%', duration: .5, ease: 'back.out(2)' }); const j = $('[data-jump]', chat); if (j) j.addEventListener('click', e => { e.preventDefault(); window._lenis ? window._lenis.scrollTo($(c.go), { duration: 1.6 }) : $(c.go).scrollIntoView(); }); }, motion ? 650 : 0); };
@@ -621,7 +629,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
     const Y = F.youtube && F.youtube.videos && F.youtube.videos.find(v => !v.short);
     if (Y) {
       const d = new Date(Y.published), days = (Date.now() - d) / 864e5;
-      $('#lt').textContent = Y.title; $('#lb').href = $('#lth').href = YT(Y.id);
+      $('#lt').textContent = Y.title.replace(/\s*(\/\/|\|)\s*/g, ': '); $('#lb').href = $('#lth').href = YT(Y.id);
       $('#lk').textContent = `Her latest on YouTube, ${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}${Y.views ? ' · ' + short(Y.views) + ' views' : ''}`;
       const img = $('#limg'); img.referrerPolicy = 'no-referrer'; img.onerror = () => { img.onerror = null; img.src = 'assets/yt_ysK0EMspijo.webp'; }; if (Y.id !== 'ysK0EMspijo') img.src = `https://i.ytimg.com/vi/${Y.id}/maxresdefault.jpg`;
     }
