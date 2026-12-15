@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="preload" as="image" href="assets/abby.webp" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Abby Neff","jobTitle":"Model and beauty creator","description":"Model, clean beauty creator and hiker. No-makeup makeup, honest reviews, wellness and the outdoors.","url":"https://abbyneff.co/","image":"https://abbyneff.co/og.jpg","affiliation":{"@type":"Organization","name":"Wilhelmina"},"sameAs":["https://www.youtube.com/@abbyneff","https://www.tiktok.com/@abby.neff","https://www.instagram.com/abby.neff/","https://shopmy.us/abbyneff","https://linktr.ee/Abbyneff"]}
+{"@context":"https://schema.org","@type":"Person","name":"Abby Neff","jobTitle":"Model and beauty creator","description":"Model, clean beauty creator and hiker. No-makeup makeup, honest reviews, wellness and the outdoors.","url":"https://abbyneff.co/","image":"https://abbyneff.co/og.jpg","affiliation":{"@type":"Organization","name":"Wilhelmina"},"sameAs":["https://www.youtube.com/@abbyneff","https://www.tiktok.com/@abby.neff","https://www.instagram.com/abby.neff/","https://shopmy.us/abbyneff","https://www.amazon.com/shop/abby.neff","https://linktr.ee/Abbyneff"]}
 </script>
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');</script>
 <style>
@@ -208,6 +208,7 @@ html:not(.anim) .fyp .pin{height:auto;grid-template-columns:minmax(0,1fr);paddin
 .card .bc q{font-family:var(--serif);font-size:clamp(24px,2.3vw,32px);line-height:1.18;quotes:none}
 .card .bc .by{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
 .card .bc .by img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff}
+.card .bc .by a+a{margin-left:0}
 .card .bc .by a{margin-left:auto;font-size:13px;color:var(--ink);text-decoration:none;background:#fff;padding:6px 11px;border-radius:99px}
 .card .hint{font-size:13px;font-weight:600;opacity:.7}
 .dctrl{display:flex;justify-content:center;gap:10px;margin-top:26px}
@@ -252,6 +253,9 @@ html:not(.anim) .fyp .pin{height:auto;grid-template-columns:minmax(0,1fr);paddin
 .club h3,.shop h3{position:relative;font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:.95;font-size:clamp(36px,3.8vw,58px);margin:0 0 12px}
 .club p,.shop p{position:relative;margin:0 0 20px;max-width:40ch;opacity:.92}
 .shop{background:var(--blush);color:var(--ink)}
+.shop .btn.ol{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(33,28,24,.35)}
+.shop .btn.ol:hover{box-shadow:inset 0 0 0 2px var(--ink);background:transparent}
+.shop p.disc{margin:16px 0 0;font-size:12px;opacity:.7}
 .club .row,.shop .row{position:relative;display:flex;gap:10px;flex-wrap:wrap}
 
 /* collab */
@@ -280,7 +284,7 @@ html:not(.anim) .fyp .pin{height:auto;grid-template-columns:minmax(0,1fr);paddin
 .cbtns{display:flex;flex-wrap:wrap;gap:10px}
 .btn.mk{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .btn.mk:hover{box-shadow:inset 0 0 0 2px #fff;background:transparent}
-.socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:40px}
+.socials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;margin-top:40px}
 .socials a{text-decoration:none;border-bottom:1px solid #56634F;padding:16px 0;display:flex;justify-content:space-between;align-items:center;font-weight:700;transition:color .3s}
 .socials a:hover{color:var(--honey)}
 .socials a small{display:block;font-size:12px;font-weight:600;opacity:.7}
@@ -442,8 +446,9 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
     </div>
     <div class="shop" id="shop">
       <h3>Shop her picks</h3>
-      <p>Her holy grails, all in one place on ShopMy. “Because I wouldn’t tell you to buy unless it was worth it.”</p>
-      <div class="row"><a class="btn" href="https://shopmy.us/abbyneff" target="_blank" rel="noopener">shop her picks ↗</a></div>
+      <p>Her holy grails live on ShopMy, and her everyday finds live in her Amazon storefront. “Because I wouldn’t tell you to buy unless it was worth it.”</p>
+      <div class="row"><a class="btn" href="https://shopmy.us/abbyneff" target="_blank" rel="noopener">ShopMy ↗</a><a class="btn ol" href="https://www.amazon.com/shop/abby.neff" target="_blank" rel="noopener">Amazon storefront ↗</a></div>
+      <p class="disc">Some links are affiliate links. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </div>
 </section>
@@ -468,6 +473,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
     <a href="https://www.tiktok.com/@abby.neff" target="_blank" rel="noopener"><span>TikTok<small>@abby.neff</small></span>↗</a>
     <a href="https://www.instagram.com/abby.neff/" target="_blank" rel="noopener"><span>Instagram<small>@abby.neff</small></span>↗</a>
     <a href="https://shopmy.us/abbyneff" target="_blank" rel="noopener"><span>ShopMy<small>her favourites</small></span>↗</a>
+    <a href="https://www.amazon.com/shop/abby.neff" target="_blank" rel="noopener"><span>Amazon<small>her storefront</small></span>↗</a>
   </div>
 </section>
 <section class="book" aria-label="Modeling">
@@ -479,7 +485,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
 </main>
 <footer>
   <div class="sig" aria-hidden="true">see you sunday</div>
-  <div class="row"><span>© <span id="yr">2026</span> Abby Neff · beauty made simple</span><span>psst: type “glow”… or tap the sun 5×</span><button id="up">back to the summit</button></div>
+  <div class="row"><span>© <span id="yr">2026</span> Abby Neff · beauty made simple</span><span>psst: type “glow”… or tap the light 5×</span><button id="up">back to top</button></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -517,7 +523,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
     { t: 'a day on set', a: 'Early call time, two hours in the makeup chair, a lot of outfit changes. Here’s what a real day on set looks like.', l: SH('8hpaEBnSG_0'), lt: 'watch the day ↗', x: 4, y: 76 },
     { t: 'model secrets', a: '8+ years of makeup chairs on set taught me a lot. Here are the 10 best tips no one told you.', l: YT('-5nvN9lgnA4'), lt: 'steal the secrets ↗', x: 18.5, y: 76 },
     { t: 'lip combo', a: 'Non-toxic lip combo: Merit lip liner in June, MPH lip ciggy in Tickled Pink, Primally Pure lip oil.', l: SH('FQ82KwysvFI'), lt: 'watch the Short ↗', x: 4, y: 84 },
-    { t: 'shop my favs', a: 'Everything I use lives on my ShopMy. I wouldn’t tell you to buy it unless it was worth it.', l: SHOP, lt: 'shop her picks ↗', x: 18.5, y: 84 },
+    { t: 'shop my favs', a: 'Everything I use lives on my ShopMy, and my everyday finds are on my Amazon storefront. I wouldn’t tell you to buy it unless it was worth it.', l: SHOP, lt: 'shop her picks ↗', x: 18.5, y: 84 },
     { t: 'more…', a: 'Scroll down, there’s a whole feed waiting', x: 4, y: 92, go: '#feed' }];
   const cWrap = $('#choices'), chat = $('#chat');
   cWrap.innerHTML = CH.map((c, i) => `<button class="ch" data-i="${i}" style="left:${c.x}%;top:${c.y}%;--fd:${4 + i * .6}s;--dl:-${i * .7}s">${c.t}</button>`).join('');
@@ -560,7 +566,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
     ['Hair oil that’s worth it.', 'Gisou honey infused hair oil', 'So wowed by this product I needed to show you in real time.', SH('vCWoHyUGib0')],
     ['Should I over-line my lips?', 'Her hot take', 'Fully over-lined lips are out.', SH('Cp6LyqIK2ks')]];
   const deck = $('#deck'); let di = 0;
-  const renderDeck = () => { deck.innerHTML = [2, 1, 0].map(o => { const k = (di + o) % RF.length, r = RF[k]; return `<div class="card" data-o="${o}" style="z-index:${3 - o};transform:translateY(${o * 14}px) scale(${1 - o * .05}) rotate(${o ? (o % 2 ? 3 : -3) : 0}deg)"><div class="in"><div class="fc"><span class="k">${k + 1} of ${RF.length}</span><q>${r[0]}</q><span class="hint">tap to open →</span></div><div class="bc"><span class="k">what she uses</span><span class="pk">${r[1]}</span><q>“${r[2]}”</q><span class="by"><img src="assets/avatar.webp" alt="">abby<a href="${r[3]}" target="_blank" rel="noopener">watch ↗</a></span></div></div></div>`; }).join(''); $('#dcount').textContent = `${di % RF.length + 1} of ${RF.length} holy grails`; bindTop(); };
+  const renderDeck = () => { deck.innerHTML = [2, 1, 0].map(o => { const k = (di + o) % RF.length, r = RF[k]; return `<div class="card" data-o="${o}" style="z-index:${3 - o};transform:translateY(${o * 14}px) scale(${1 - o * .05}) rotate(${o ? (o % 2 ? 3 : -3) : 0}deg)"><div class="in"><div class="fc"><span class="k">${k + 1} of ${RF.length}</span><q>${r[0]}</q><span class="hint">tap to open →</span></div><div class="bc"><span class="k">what she uses</span><span class="pk">${r[1]}</span><q>“${r[2]}”</q><span class="by"><img src="assets/avatar.webp" alt="">abby<a href="${r[3]}" target="_blank" rel="noopener">watch ↗</a><a href="${SHOP}" target="_blank" rel="noopener">shop ↗</a></span></div></div></div>`; }).join(''); $('#dcount').textContent = `${di % RF.length + 1} of ${RF.length} holy grails`; bindTop(); };
   const top = () => $('.card[data-o="0"]', deck);
   const flip = () => { const t = top(); t && t.classList.toggle('flip'); };
   const next = dir => { const t = top(); if (!t) return; t.style.transition = 'transform .5s var(--ease), opacity .5s'; t.style.transform = `translateX(${dir * 130}%) rotate(${dir * 18}deg)`; t.style.opacity = 0; setTimeout(() => { di = (di + 1) % RF.length; renderDeck(); }, 380); };
