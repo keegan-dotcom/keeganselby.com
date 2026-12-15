@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abby Neff — beauty made simple</title>
-<meta name="description" content="Abby Neff: model, clean beauty creator and trail girl. No-makeup makeup, honest reviews, glowy skin and hiking. YouTube, TikTok, Instagram. Represented by Wilhelmina.">
+<meta name="description" content="Abby Neff: model with Wilhelmina and beauty creator. No-makeup makeup, honest reviews and glowy skin on YouTube, TikTok and Instagram.">
 <meta name="theme-color" content="#FBF6EF">
 <link rel="canonical" href="https://abbyneff.co/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Abby Neff">
 <meta property="og:title" content="Abby Neff — beauty made simple">
-<meta property="og:description" content="Beauty made simple. Model, clean beauty creator and trail girl.">
+<meta property="og:description" content="Model and beauty creator, represented by Wilhelmina. Beauty made simple.">
 <meta property="og:url" content="https://abbyneff.co/">
 <meta property="og:image" content="https://abbyneff.co/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Abby Neff, beauty made simple">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Abby Neff — beauty made simple">
-<meta name="twitter:description" content="Beauty made simple. Model, clean beauty creator and trail girl.">
+<meta name="twitter:description" content="Model and beauty creator, represented by Wilhelmina. Beauty made simple.">
 <meta name="twitter:image" content="https://abbyneff.co/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -79,38 +79,25 @@ h1 em,h2 em,h3 em{font:inherit;color:inherit;letter-spacing:inherit}
 .nav a.cta{background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;padding:9px 15px;border-radius:99px;transition:background .3s}
 .nav a.cta:hover{background:var(--clay)}
 
-/* hero: golden hour on the trail */
-.hero{position:relative;height:100svh;min-height:660px;overflow:hidden;background:linear-gradient(180deg,#C9D6DB 0%,#E2D6D0 26%,#F2D5C2 50%,#F8E1C8 66%,#FBEBD8 80%,var(--cream) 100%);transition:background 1.6s}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1E2340 0%,#4A3C5C 38%,#B5677A 62%,#E6A07C 78%,var(--cream) 100%);opacity:0;transition:opacity 1.6s var(--ease);pointer-events:none;z-index:0}
+/* hero: studio portrait on a painted backdrop */
+.hero{position:relative;height:100svh;min-height:660px;overflow:hidden;background:#D9BCA7}
+.bd{position:absolute;inset:-3%;z-index:0;background:#D9BCA7 url(assets/backdrop.webp) 56% 40%/cover no-repeat;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 85% at 57% 42%,#6B4C58 0%,#3A2A36 55%,#1B151D 100%);opacity:0;transition:opacity 1.6s var(--ease);pointer-events:none;z-index:1}
 .hero.dusk::after{opacity:1}
-.stars{position:absolute;inset:0 0 40% 0;z-index:0;opacity:0;transition:opacity 2s;pointer-events:none}
-.hero.dusk .stars{opacity:1}
-.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
-.anim .stars i{animation:tw var(--t,3s) ease-in-out infinite;animation-delay:var(--d,0s)}
-@keyframes tw{50%{opacity:.2}}
-.sun{position:absolute;left:23%;top:30%;width:52vmin;height:52vmin;margin:-26vmin 0 0 -26vmin;border-radius:50%;z-index:1;cursor:pointer;background:radial-gradient(circle,rgba(255,250,232,1) 0 9%,rgba(255,232,190,.85) 12%,rgba(250,205,165,.45) 30%,transparent 66%);-webkit-tap-highlight-color:transparent}
-.anim .sun{animation:pulse 6s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.06)}}
-.hero.dusk .sun{background:radial-gradient(circle,rgba(255,244,230,1) 0 7%,rgba(255,220,200,.6) 10%,rgba(240,170,170,.25) 28%,transparent 60%)}
-.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,245,.9),rgba(255,245,238,.5) 50%,rgba(255,255,255,0));filter:blur(8px);pointer-events:none;z-index:1}
-.anim .cloud{animation:cl var(--d,60s) linear infinite}
-@keyframes cl{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
-.birds{position:absolute;inset:0;z-index:2;pointer-events:none}
-.bird{position:absolute;width:22px;height:10px;color:rgba(70,55,50,.55)}
-.anim .bird{animation:fly var(--d,40s) linear infinite;animation-delay:var(--dl,0s)}
-.bird svg{width:100%;height:100%;overflow:visible}
-.anim .bird path{animation:flap .8s ease-in-out infinite;transform-origin:50% 50%}
-@keyframes fly{from{transform:translate(-10vw,0)}50%{transform:translate(55vw,-3vh)}to{transform:translate(120vw,1vh)}}
-@keyframes flap{50%{transform:scaleY(.4)}}
-.mt{position:absolute;left:-4%;width:108%;bottom:0;pointer-events:none}
-.mt svg{display:block;width:100%;height:100%}
-.mt1{height:62%;z-index:2}.mt2{height:50%;z-index:4}.mt3{height:36%;z-index:5}.mt4{height:24%;z-index:7}
-.hero.dusk .mt1 path:first-child{fill:#B79AAA}.hero.dusk .mt2 path{fill:#9B7F8C}.hero.dusk .mt3 path{fill:#7E8573}.hero.dusk .mt4 path,.hero.dusk .mt4 polygon{fill:#4C5544}
-.mt path,.mt polygon{transition:fill 1.6s}
-.ghost{position:absolute;left:0;right:0;bottom:22vh;z-index:3;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(90px,15vw,280px);line-height:.8;color:rgba(255,255,255,.55);letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
+.sun{position:absolute;left:57%;top:40%;width:96vmin;height:96vmin;margin:-48vmin 0 0 -48vmin;border-radius:50%;z-index:2;background:radial-gradient(circle,rgba(255,249,240,.85) 0,rgba(255,242,228,.5) 20%,rgba(255,236,218,.18) 42%,transparent 66%);-webkit-tap-highlight-color:transparent;mix-blend-mode:screen}
+.anim .sun{animation:pulse 9s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05);opacity:.85}}
+.hero.dusk .sun{background:radial-gradient(circle,rgba(255,214,190,.55) 0,rgba(230,160,150,.22) 24%,transparent 60%)}
+.vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 85% 95% at 56% 42%,transparent 55%,rgba(60,35,25,.22) 100%)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:18vh;z-index:7;pointer-events:none;background:linear-gradient(180deg,rgba(251,246,239,0),rgba(251,246,239,.55) 55%,var(--cream))}
+.hero.dusk .htext h1,.hero.dusk .htext p b,.hero.dusk .proof b{color:var(--cream)}
+.hero.dusk .htext p,.hero.dusk .proof{color:rgba(251,246,239,.75)}
+.hero.dusk .proof span{border-color:rgba(251,246,239,.3)}
+.htext h1,.htext p,.proof{transition:color 1.6s}
+.ghost{position:absolute;left:0;right:0;bottom:24vh;z-index:3;text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(90px,15vw,280px);line-height:.8;color:rgba(255,248,240,.38);letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
 .mote{position:absolute;inset:0;z-index:8;pointer-events:none;width:100%;height:100%}
 .her{position:absolute;left:58%;bottom:0;width:min(86vh,54vw);transform:translateX(-50%);z-index:6;pointer-events:none}
-.her img{width:100%;filter:drop-shadow(0 30px 40px rgba(120,70,40,.28))}
+.her img{width:100%;filter:drop-shadow(0 30px 60px rgba(80,45,30,.32))}
 .htext{position:absolute;left:var(--gut);top:clamp(110px,17vh,170px);z-index:9;max-width:min(680px,44vw)}
 .htext h1{margin:0;font-family:var(--display);font-weight:500;letter-spacing:-.035em;line-height:.84;font-size:clamp(76px,9vw,164px);color:var(--ink)}
 
@@ -321,7 +308,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   .htext h1{font-size:clamp(50px,13.5vw,92px)}
   .htext p{display:none}
   .proof{margin-top:14px}
-  .proof span:nth-child(n+4){display:none}
+  .proof span:nth-child(n+3){display:none}
   .her{width:min(122vw,62vh);left:56%}
   .ghost{bottom:30vh;font-size:30vw}
   .ch{font-size:13.5px;padding:9px 14px}
@@ -330,7 +317,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   .p1{top:auto;bottom:30vh;right:10px;width:90px;transform:rotate(9deg);padding:6px 6px 26px}
   .p1 b{font-size:15px}
   .nav{white-space:nowrap}
-  .sun{left:72%;top:28%}
+  .sun{left:56%;top:36%}
   .hcue{display:none}
   .fyp .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px;padding:80px var(--gut) 24px;justify-items:center}
   .fyp .lt{text-align:center}.fyp .lt p,.counter{display:none}
@@ -366,29 +353,25 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
 
 <nav class="nav" id="nav" aria-label="Main">
   <a class="me" href="#top"><img src="assets/avatar.webp" alt="" width="64" height="64">abby</a>
-  <a class="l" href="#feed">watch</a><a class="l" href="#bag">makeup bag</a><a class="l" href="#series">series</a><a class="l" href="#club">trail</a>
+  <a class="l" href="#feed">watch</a><a class="l" href="#bag">makeup bag</a><a class="l" href="#series">series</a><a class="l" href="#club">hike club</a>
   <a class="cta" href="#collab">work with me</a>
 </nav>
 
 <main id="main">
 <section class="hero" id="top" aria-label="Abby Neff, beauty made simple">
-  <div class="stars" id="stars" aria-hidden="true"></div>
-  <div class="sun" id="sun" role="button" tabindex="0" aria-label="The sun. Tap it a few times…"></div>
-  <div id="clouds" aria-hidden="true"></div>
-  <div class="birds" id="birds" aria-hidden="true"></div>
-  <div class="mt mt1" id="mt1" aria-hidden="true"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#E6CCC0" d="M0 320V172L90 124L160 150L250 72L330 132L420 98L520 160L610 62L700 122L790 92L880 150L980 52L1080 132L1170 102L1260 142L1350 82L1440 122V320Z"/><path fill="#F7E7DD" opacity=".9" d="M250 72L276 92L262 90L250 100L238 88L226 90ZM610 62L640 86L624 84L610 96L598 82L582 84ZM980 52L1012 78L996 76L980 88L966 74L950 76ZM1350 82L1374 100L1360 98L1350 106L1340 96L1328 98Z"/></svg></div>
-  <div class="ghost" id="ghost" aria-hidden="true">made simple</div>
-  <div class="mt mt2" id="mt2" aria-hidden="true"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#DAB49D" d="M0 320V200L120 152L200 186L300 122L380 172L470 142L560 196L660 132L760 176L850 146L950 192L1050 122L1150 176L1240 152L1340 192L1440 160V320Z"/></svg></div>
-  <div class="mt mt3" id="mt3" aria-hidden="true"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#BDB89A" d="M0 320V236C120 196 220 206 320 226S520 258 640 218S860 188 980 222S1200 250 1300 212S1400 202 1440 206V320Z"/></svg></div>
+  <div class="bd" id="bd" aria-hidden="true"></div>
+  <div class="sun" id="sun" role="button" tabindex="0" aria-label="The studio light. Tap it a few times…"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="ghost" id="ghost" aria-hidden="true">beauty</div>
   <div class="her" id="her"><img src="assets/abby.webp" alt="Abby Neff with a glowy no-makeup makeup look, hand resting on her chin" width="1286" height="1092" fetchpriority="high"></div>
-  <div class="mt mt4" id="mt4" aria-hidden="true"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" id="mt4svg"><path fill="#8E9A76" d="M0 320V262C200 236 360 254 520 268S820 246 1000 260S1300 274 1440 246V320Z"/></svg></div>
+  <div class="floor" aria-hidden="true"></div>
   <canvas class="mote" id="mote" aria-hidden="true"></canvas>
   <div class="htext">
     <h1 aria-label="Abby Neff"><span class="ln" aria-hidden="true"><span>Abby</span></span><span class="ln" aria-hidden="true"><span>Neff</span></span></h1>
-    <p><b>Beauty made simple.</b> Model, clean beauty girl and trail regular, proving it's okay to be girly and outdoorsy. Pick a question and ask her.</p>
-    <div class="proof"><span><b>60.1K</b> YouTube</span><span><b>86.3K</b> TikTok</span><span><b>1M</b> likes</span><span>Wilhelmina</span></div>
+    <p><b>Model and beauty creator.</b> Eight years in front of the camera with Wilhelmina, and now she shares what she learned in the makeup chair. Pick a question and ask her.</p>
+    <div class="proof"><span>Wilhelmina model</span><span><b>60.1K</b> YouTube</span><span><b>86.3K</b> TikTok</span><span><b>1M</b> likes</span></div>
   </div>
-  <figure class="pola p1" aria-hidden="true"><img src="assets/pola_trail.webp" alt="" width="360" height="480"><b>trail lip</b></figure>
+  <figure class="pola p1" aria-hidden="true"><img src="assets/pola_skin.webp" alt="" width="360" height="480"><b>skin first</b></figure>
   <figure class="pola p2" aria-hidden="true"><img src="assets/pola_set.webp" alt="" width="360" height="480"><b>call time 6am</b></figure>
   <div class="choices" id="choices"></div>
   <div class="chat" id="chat" aria-live="polite"></div>
@@ -398,13 +381,13 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
 
 <section class="diary wrap" id="about">
   <div class="page">
-    <p class="rd" id="rd">Abby has spent 8+ years as a model, which means a lot of makeup chairs, a lot of call times and a lot of pro secrets. Now she shares them: clean, no-makeup makeup you can do in five minutes, honest reviews from drugstore to luxury, and glowy skin that survives the trail. Then she packs it all in a ziplock and goes up a mountain.</p>
+    <p class="rd" id="rd">Abby has spent 8+ years as a model, which means a lot of makeup chairs, a lot of call times and a lot of pro secrets. Now she shares them: clean, no-makeup makeup you can do in five minutes, honest reviews from drugstore to luxury, and glowy skin that looks like skin, on set and off.</p>
     <div class="dnote"><img class="av" src="assets/avatar.webp" alt="" width="64" height="64"><p>“messy is more fun. less is more. 5 minutes is all you need.”<small>— Abby, on the best hair advice she ever got</small></p></div>
     <div class="duo">
       <div><span>8+ years modeling</span><small>with Wilhelmina</small></div>
       <div><span>No-makeup makeup</span><small>clean girl, 5-minute face</small></div>
       <div><span>Honest reviews</span><small>Sephora, Ulta, drugstore and luxury</small></div>
-      <div><span>Girly and outdoorsy</span><small>70 miles in a day, still glowing</small></div>
+      <div><span>Camera-ready</span><small>campaigns, editorial and e-commerce</small></div>
     </div>
   </div>
 </section>
@@ -453,9 +436,9 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   <div class="two">
     <div class="club">
       <svg class="ridge" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200V120L80 70L140 100L220 30L300 90L370 60L450 110L520 50L600 90V200Z" fill="#C9D1B8" opacity=".35"/><path d="M0 200V150L100 110L180 140L260 100L360 150L440 120L520 150L600 130V200Z" fill="#E6EAD9" opacity=".25"/></svg>
-      <h3>Hiking club</h3>
-      <p>Abby runs a hiking club for anyone who wants to get outside with her. Trails, dates and sign-ups live in her link in bio.</p>
-      <div class="row"><a class="btn lt" href="https://linktr.ee/Abbyneff" target="_blank" rel="noopener">hiking club info ↗</a><a class="btn mk" href="https://www.youtube.com/watch?v=xjiMFW9HOfI" target="_blank" rel="noopener">watch: 70 miles in one day</a></div>
+      <h3>High Maintenance Hiking Club</h3>
+      <p>Difficult girls doing difficult things. Abby's hiking club for women who like a hard trail and a good lip. Hikes are private, so apply on the club's site for dates and locations.</p>
+      <div class="row"><a class="btn lt" href="https://highmaintenancehikingclub.com/" target="_blank" rel="noopener">join the club ↗</a><a class="btn mk" href="https://www.youtube.com/watch?v=xjiMFW9HOfI" target="_blank" rel="noopener">watch: 70 miles in one day</a></div>
     </div>
     <div class="shop" id="shop">
       <h3>Shop her picks</h3>
@@ -511,18 +494,8 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   const YT = id => `https://www.youtube.com/watch?v=${id}`, SH = id => `https://www.youtube.com/shorts/${id}`, TT = id => `https://www.tiktok.com/@abby.neff/video/${id}`;
   const SHOP = 'https://shopmy.us/abbyneff';
   console.log('%cabby neff · beauty made simple', 'font:700 16px sans-serif;color:#C2674A');
-  console.log('%cpsst: type "glow" or "hike" on the page. tap the sun 5 times.', 'color:#5E534A');
+  console.log('%cpsst: type "glow" or "hike" on the page. tap the light 5 times.', 'color:#5E534A');
 
-  /* sky: clouds, birds, stars, pines */
-  const cl = $('#clouds'); let ch = '';
-  for (let i = 0; i < 8; i++) { const w = 18 + Math.random() * 26, top = 4 + Math.random() * 40; ch += `<div class="cloud" style="width:${w}vw;height:${w * .3}vw;top:${top}%;left:0;--d:${80 + Math.random() * 90}s;animation-delay:-${Math.random() * 140}s;opacity:${.45 + Math.random() * .45}"></div>`; }
-  cl.innerHTML = ch;
-  $('#birds').innerHTML = [[18, 46, 0], [22, 52, -6], [26, 38, -14], [14, 60, -26]].map(([t, d, dl]) => `<div class="bird" style="top:${t}%;--d:${d}s;--dl:${dl}s"><svg viewBox="0 0 22 10"><path d="M0 2 Q5.5 9 11 5 Q16.5 9 22 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>`).join('');
-  let st = ''; for (let i = 0; i < 70; i++) st += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;--t:${2 + Math.random() * 3}s;--d:-${Math.random() * 3}s;transform:scale(${.5 + Math.random()})"></i>`;
-  $('#stars').innerHTML = st;
-  const pines = []; const tree = (x, s) => { const y = 262 - Math.sin(x / 230) * 8; return `<polygon fill="#6F7E5E" points="${x},${y - 44 * s} ${x + 12 * s},${y - 18 * s} ${x + 6 * s},${y - 18 * s} ${x + 16 * s},${y + 2} ${x - 16 * s},${y + 2} ${x - 6 * s},${y - 18 * s} ${x - 12 * s},${y - 18 * s}"/>`; };
-  [20, 60, 92, 140, 175, 230, 1180, 1230, 1262, 1310, 1350, 1395, 1425].forEach((x, k) => pines.push(tree(x, .75 + (k % 3) * .25)));
-  $('#mt4svg').insertAdjacentHTML('beforeend', pines.join(''));
 
   /* golden dust motes */
   const cv = $('#mote'), cx2 = cv.getContext('2d'); let motes = [], mw = 0, mh = 0;
@@ -541,7 +514,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   const CH = [
     { t: '5-minute face', a: 'My signature no makeup-makeup. Less is more, and 5 minutes is all you need. These are the only 10 products I actually use.', l: YT('v9QqyIhKSAg'), lt: 'watch the tutorial ↗', x: 4, y: 68 },
     { t: 'glowy skin', a: 'Instead of powder, I do this and my skin looks so much more youthful and less dry. It might be my top hack.', l: TT('7711386790199938334'), lt: 'watch on TikTok ↗', x: 18.5, y: 68 },
-    { t: 'trail beauty', a: 'I fit my entire beauty routine in a ziplock for 3 days of backpacking. Because it’s okay to be girly and outdoorsy.', l: YT('hxcMf3-W7Gs'), lt: 'watch the trip ↗', x: 4, y: 76 },
+    { t: 'a day on set', a: 'Early call time, two hours in the makeup chair, a lot of outfit changes. Here’s what a real day on set looks like.', l: SH('8hpaEBnSG_0'), lt: 'watch the day ↗', x: 4, y: 76 },
     { t: 'model secrets', a: '8+ years of makeup chairs on set taught me a lot. Here are the 10 best tips no one told you.', l: YT('-5nvN9lgnA4'), lt: 'steal the secrets ↗', x: 18.5, y: 76 },
     { t: 'lip combo', a: 'Non-toxic lip combo: Merit lip liner in June, MPH lip ciggy in Tickled Pink, Primally Pure lip oil.', l: SH('FQ82KwysvFI'), lt: 'watch the Short ↗', x: 4, y: 84 },
     { t: 'shop my favs', a: 'Everything I use lives on my ShopMy. I wouldn’t tell you to buy it unless it was worth it.', l: SHOP, lt: 'shop her picks ↗', x: 18.5, y: 84 },
@@ -611,7 +584,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
     const a = h.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${innerWidth + 160}px) translateY(-6px)`, offset: .5 }, { transform: `translateX(${innerWidth + 160}px)` }].slice(0, 2), { duration: d, easing: 'linear' }); a.onfinish = () => { h.remove(); tr.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600 }).onfinish = () => tr.remove(); }; };
   let buf = '';
   addEventListener('keydown', e => { if (e.key.length !== 1 || e.target.closest('input,textarea')) return; buf = (buf + e.key.toLowerCase()).slice(-5); if (buf.endsWith('glow')) { buf = ''; glow(); } else if (buf.endsWith('hike')) { buf = ''; hike(); } });
-  let sunN = 0, sunT; const sunTap = () => { sunN++; clearTimeout(sunT); sunT = setTimeout(() => sunN = 0, 1600); const s = $('#sun'); s.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'ease-out' }); if (sunN >= 5) { sunN = 0; const d = $('.hero').classList.toggle('dusk'); toast(d ? 'After hours. Night skincare time.' : 'Good morning. Golden hour is back.'); } };
+  let sunN = 0, sunT; const sunTap = () => { sunN++; clearTimeout(sunT); sunT = setTimeout(() => sunN = 0, 1600); const s = $('#sun'); s.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'ease-out' }); if (sunN >= 5) { sunN = 0; const d = $('.hero').classList.toggle('dusk'); toast(d ? 'After hours. Night skincare time.' : 'Lights up. Back on set.'); } };
   $('#sun').addEventListener('click', sunTap); $('#sun').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sunTap(); } });
   if (fine && motion) { let lt = 0; addEventListener('pointermove', e => { const n = performance.now(); if (n - lt < 60) return; lt = n; const s = document.createElement('span'); s.className = 'spark'; const z = 3 + Math.random() * 4; s.style.width = s.style.height = z + 'px'; s.style.background = ['#C2674A', '#E39C86', '#D9A441', '#9DAA8A'][Math.floor(Math.random() * 4)]; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; document.body.appendChild(s); const a = s.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: .9 }, { transform: `translate(${-50 + (Math.random() * 60 - 30)}%,${-50 + 120}%) scale(.2)`, opacity: 0 }], { duration: 700, easing: 'ease-out' }); a.onfinish = () => s.remove(); }); }
 
@@ -662,15 +635,14 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
 
   /* hero parallax: every layer of the valley moves at its own depth */
   if (fine) { const q = (s, d) => G.quickTo(s, 'x', { duration: d, ease: 'power3' });
-    const L = [[q('#her', 1.4), 26], [q('#ghost', 2), -50], [q('#clouds', 2.4), -40], [q('#mt1', 2.2), -10], [q('#mt2', 2), -22], [q('#mt3', 1.8), -34], [q('#mt4', 1.6), -48], [q('#sun', 2.6), -14], [q('#birds', 2.4), -30]];
+    const L = [[q('#her', 1.4), 26], [q('#ghost', 2), -50], [q('#bd', 2.6), -14], [q('#sun', 2.2), -30]];
     const qy = G.quickTo('#sun', 'y', { duration: 2.6, ease: 'power3' });
     $('.hero').addEventListener('pointermove', e => { const n = e.clientX / innerWidth - .5, m = e.clientY / innerHeight - .5; L.forEach(([f, k]) => f(n * k)); qy(m * -16); }); }
 
   /* intro */
   const intro = () => { const tl = G.timeline({ defaults: { ease: 'power4.out' } });
     tl.from('#sun', { scale: .4, opacity: 0, duration: 2.2 }, 0)
-      .from('#clouds', { opacity: 0, scale: 1.2, duration: 2 }, 0)
-      .from('#mt1', { yPercent: 40, duration: 1.8 }, .1).from('#mt2', { yPercent: 50, duration: 1.7 }, .2).from('#mt3', { yPercent: 60, duration: 1.6 }, .3).from('#mt4', { yPercent: 80, duration: 1.5 }, .35)
+      .from('#bd', { scale: 1.12, opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
       .from('#ghost', { yPercent: 50, opacity: 0, duration: 1.8 }, .2)
       .from('#her', { yPercent: 30, opacity: 0, filter: 'blur(18px)', duration: 1.6 }, .4)
       .from('.htext h1 .ln > span', { yPercent: 110, duration: 1.3, stagger: .12 }, .5)
@@ -688,7 +660,7 @@ footer button{border:0;background:#fff;color:var(--ink);border-radius:99px;paddi
   /* hero scroll out: the valley separates into depth */
   G.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
     .to('#her', { yPercent: 12, scale: .95, ease: 'none' }, 0).to('#ghost', { yPercent: -60, ease: 'none' }, 0).to('#sun', { yPercent: 60, ease: 'none' }, 0)
-    .to('#mt1', { yPercent: 14, ease: 'none' }, 0).to('#mt2', { yPercent: 8, ease: 'none' }, 0).to('#mt3', { yPercent: 4, ease: 'none' }, 0)
+    .to('#bd', { yPercent: 8, scale: 1.06, ease: 'none' }, 0)
     .to('.htext', { yPercent: -30, opacity: 0, ease: 'none' }, 0).to('.choices, .chat, .pola, .hcue', { opacity: 0, ease: 'none' }, 0);
 
   /* diary words */
