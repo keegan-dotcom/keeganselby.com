@@ -22,14 +22,15 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..800&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/hanken-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bodoni-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 :root{
-  --cream:#FBF6EF;--cream2:#F3E9DC;--sand:#E8D7C3;--blush:#F2C9B8;--rose:#E39C86;--clay:#C2674A;--clay2:#A2513A;--honey:#F3D59A;--sage:#9DAA8A;--sage2:#D3D9C4;--pine:#2E3829;--pine2:#3D4A37;--ink:#211C18;--ink2:#5E534A;--mute:#9D9187;
-  --serif:'Instrument Serif',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--hand:'Caveat',cursive;
-  --gut:clamp(16px,4vw,56px);--ease:cubic-bezier(.2,.7,.1,1);
+  --cream:#FBF6EF;--paper:#F5EDE2;--sand:#E8D7C3;--blush:#F2C9B8;--clay:#C2674A;--clay2:#A2513A;--honey:#F3D59A;--pine:#2E3829;--ink:#211C18;--ink2:#5E534A;--mute:#8F8379;
+  --rule:rgba(33,28,24,.18);--rule2:rgba(33,28,24,.32);
+  --display:'Bodoni Display','Bodoni Text',Georgia,serif;--serif:'Bodoni Text',Georgia,serif;--sans:'Hanken Grotesk','Kit Symbols',system-ui,sans-serif;--hand:'Caveat',cursive;
+  --gut:clamp(18px,4vw,56px);--ease:cubic-bezier(.2,.7,.1,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--cream)}
@@ -38,242 +39,237 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 ::selection{background:var(--clay);color:#fff}
 :focus-visible{outline:2px solid var(--clay);outline-offset:3px}
-h1,h2,h3,p{margin:0}
-em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--clay);letter-spacing:-.01em}
-.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gut);background:rgba(251,246,239,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(194,103,74,.1)}
-.bar .me{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
-.bar .me img{width:32px;height:32px;border-radius:50%}
-.bar .me span{color:var(--mute);font-weight:500}
-.bar .acts{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;padding:11px 18px;border-radius:99px;background:var(--clay);color:#fff;box-shadow:0 10px 24px -12px rgba(162,81,58,.9);transition:transform .25s var(--ease),background .25s}
-.btn:hover{transform:translateY(-2px);background:var(--clay2)}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 20px -12px rgba(162,81,58,.4)}
-.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.02em;padding:7px 13px;border-radius:99px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 20px -10px rgba(162,81,58,.35)}
-.tag i{font-style:normal}
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gut);background:rgba(251,246,239,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.bar .me{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1;text-decoration:none}
+.bar .acts{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:600}
+.bar .acts a{text-decoration:none}
+.bar .mailto{border-bottom:1px solid var(--rule2);padding-bottom:1px;transition:border-color .25s}
+.bar .mailto:hover{border-color:var(--ink)}
+.dl{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream);padding:10px 16px;transition:background .25s}
+.dl:hover{background:var(--clay2)}
 
+/* sheets */
 .sheet{position:relative;padding:clamp(56px,8vw,110px) var(--gut);max-width:1280px;margin:0 auto}
-.sheet+.sheet{border-top:1px dashed rgba(194,103,74,.2)}
-.h2{font-weight:800;letter-spacing:-.05em;line-height:.95;font-size:clamp(40px,5.6vw,84px);margin-top:16px}
-.lede{max-width:660px;margin-top:18px;color:var(--ink2);font-size:clamp(17px,1.4vw,19px)}
-.note{margin-top:14px;font-size:13px;color:var(--mute)}
+.sheet+.sheet{border-top:1px solid var(--rule)}
+.h2{font-family:var(--display);font-weight:500;letter-spacing:-.03em;line-height:.9;font-size:clamp(56px,8vw,128px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.head p{color:var(--ink2);font-size:clamp(17px,1.4vw,19px);max-width:560px}
+.note{margin-top:16px;font-size:13px;color:var(--mute)}
+.sub{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,6vw,84px);padding-bottom:12px;border-bottom:1px solid var(--rule2)}
+.sub h3{font-family:var(--display);font-weight:500;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.02em;line-height:1}
+.sub a,.sub span{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none}
+.sub a:hover{color:var(--clay)}
 
 /* cover */
-.cover{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 58px)}
-.cover .k{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
-.cover h1{font-weight:800;letter-spacing:-.06em;line-height:.84;font-size:clamp(70px,11vw,180px);margin-top:18px}
-.cover h1 em{display:block;letter-spacing:-.02em}
-.cover .sub{margin-top:22px;font-size:clamp(18px,1.6vw,22px);color:var(--ink2);max-width:540px}
-.cover .sub b{color:var(--ink)}
-.cover .hl{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.cover .ph{position:relative;justify-self:center;width:min(460px,100%)}
-.cover .ph .frame{border-radius:220px 220px 32px 32px;overflow:hidden;background:var(--sand);box-shadow:0 40px 80px -40px rgba(162,81,58,.55)}
-.cover .ph img{width:100%;aspect-ratio:9/10;object-fit:cover;object-position:50% 20%}
-.cover .ph .sticker{position:absolute;left:-18px;bottom:44px;background:var(--honey);padding:12px 16px;border-radius:18px;transform:rotate(-6deg);box-shadow:0 14px 30px -16px rgba(0,0,0,.35);font-family:var(--hand);font-size:26px;line-height:1}
-.cover .ph .vf{position:absolute;right:-10px;top:56px;background:#fff;padding:9px 14px;border-radius:99px;font-weight:700;font-size:14px;transform:rotate(5deg);box-shadow:0 14px 30px -16px rgba(162,81,58,.6)}
-.cover .ph .mt{position:absolute;left:0;right:0;bottom:0;height:24%;pointer-events:none;border-radius:0 0 32px 32px;overflow:hidden}
-.cover .ph .mt svg{width:100%;height:100%;display:block}
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:end}
+.cover h1{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-height:.8;font-size:clamp(96px,15vw,236px)}
+.cover h1 span{display:block}
+.cover h1 span+span{padding-left:.42em}
+.cover .line{margin-top:clamp(24px,3vw,40px);font-family:var(--serif);font-size:clamp(22px,2.1vw,30px);line-height:1.2;max-width:560px}
+.comp{margin-top:clamp(28px,3.4vw,44px);border-top:1px solid var(--rule2)}
+.comp div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.comp dt{color:var(--mute);font-weight:600}
+.comp dd{font-weight:600}
+.cover .ph{position:relative;background:var(--sand)}
+.cover .ph img{width:100%;aspect-ratio:9/11;object-fit:cover;object-position:50% 22%}
+.cover .ph figcaption{position:absolute;left:0;bottom:-28px;font-size:13px;color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:clamp(56px,6vw,80px)}
+.strip figure{margin:0}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--sand)}
+.strip figcaption{margin-top:8px;font-size:13px;color:var(--mute)}
 
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
-.num{background:#fff;border-radius:24px;padding:26px 24px 22px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 20px 40px -30px rgba(162,81,58,.45);position:relative;overflow:hidden}
-.num b{display:block;font-weight:800;letter-spacing:-.05em;line-height:.9;font-size:clamp(44px,5vw,72px)}
-.num span{display:block;margin-top:10px;font-weight:600;color:var(--ink2)}
-.num small{display:block;margin-top:2px;color:var(--mute);font-size:13px}
-.num.hot{background:var(--clay);color:#fff}
-.num.hot span,.num.hot small{color:rgba(255,255,255,.85)}
-.num.sg{background:var(--pine);color:#fff}
-.num.sg span,.num.sg small{color:rgba(255,255,255,.8)}
-.num .p{position:absolute;right:18px;top:18px;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--cream2);color:var(--clay)}
-.num.hot .p,.num.sg .p{background:rgba(255,255,255,.18);color:#fff}
+/* reach */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule2)}
+.num{padding:26px 24px 24px 0;border-bottom:1px solid var(--rule)}
+.num+.num{padding-left:24px;border-left:1px solid var(--rule)}
+.num:nth-child(3n+1){padding-left:0;border-left:0}
+.num b{display:block;font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:.9;font-size:clamp(56px,6.4vw,104px);font-variant-numeric:lining-nums}
+.num:first-child b{color:var(--clay)}
+.num span{display:block;margin-top:14px;font-weight:700}
+.num small{display:block;margin-top:2px;color:var(--mute);font-size:14px}
 
-/* about */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
-.about p.big{font-family:var(--serif);font-size:clamp(26px,2.6vw,36px);line-height:1.25;margin-top:22px}
-.about p.big b{font-family:var(--sans);font-weight:700;letter-spacing:-.03em}
-.quote{background:var(--blush);border-radius:28px;padding:30px;position:relative}
-.quote p{font-family:var(--hand);font-size:clamp(30px,2.8vw,40px);line-height:1.05}
-.quote .who{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:700}
-.quote .who img{width:40px;height:40px;border-radius:50%}
-.facts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
-.facts li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px 16px}
-.facts li i{font-style:normal;font-size:20px;line-height:1.3}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);margin-top:clamp(64px,7vw,100px);align-items:start}
+.about .rd{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.24;letter-spacing:-.01em}
+.about .rd b{font-weight:500;color:var(--clay2)}
+.said{font-family:var(--hand);font-weight:500;font-size:clamp(32px,3vw,44px);line-height:1.02;color:var(--ink)}
+.said+small{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+.facts{margin-top:28px;border-top:1px solid var(--rule2)}
+.facts li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:16px;color:var(--ink2)}
+.facts li b{color:var(--ink)}
 
 /* audience */
-.pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.pillars span{font-weight:700;padding:11px 16px;border-radius:99px;background:#fff;box-shadow:0 8px 20px -14px rgba(162,81,58,.5)}
-.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-.aud div{border-radius:24px;padding:24px;background:var(--c,#fff)}
-.aud h3{font-size:20px;letter-spacing:-.02em}
-.aud p{margin-top:8px;color:var(--ink2);font-size:16px}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,5vw,64px)}
+.aud div{border-top:2px solid var(--ink);padding-top:18px}
+.aud h3{font-family:var(--display);font-weight:500;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em;line-height:1}
+.aud p{margin-top:12px;color:var(--ink2);font-size:16px}
+.topics{margin-top:clamp(36px,4vw,56px);font-family:var(--serif);font-size:clamp(20px,1.8vw,26px);line-height:1.5;color:var(--ink)}
+.topics i{font-style:normal;color:var(--clay)}
+.series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px)}
+.se{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.se b{font-family:var(--display);font-weight:500;font-size:clamp(22px,1.9vw,28px);letter-spacing:-.015em;line-height:1.05}
+.se small{font-size:13px;font-weight:600;color:var(--mute);text-align:right}
+.se span{grid-column:1/-1;font-size:15px;color:var(--ink2)}
 
-/* content */
-.series{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
-.se{border-radius:22px;background:var(--c);padding:18px;display:flex;flex-direction:column;gap:6px;min-height:150px}
-.se .e{font-size:28px}
-.se b{font-size:18px;letter-spacing:-.02em;line-height:1.15;margin-top:auto}
-.se span{font-size:14px;color:var(--ink2)}
-.se small{font-weight:700;font-size:12px;color:var(--ink)}
-.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:64px}
-.sh h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;line-height:1}
-.sh a{font-weight:700;color:var(--clay);text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:20px}
-.grid.wide{grid-template-columns:repeat(3,1fr)}
-.vid{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:var(--sand);text-decoration:none;color:#fff;box-shadow:0 20px 40px -28px rgba(33,28,24,.7)}
-.grid.wide .vid{aspect-ratio:16/9}
-.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.vid:hover img{transform:scale(1.05)}
-.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))}
-.vid .v{position:absolute;left:10px;top:10px;z-index:1;font-weight:800;font-size:13px;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
-.vid .t{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;font-weight:700;font-size:14px;line-height:1.2}
+/* on video */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);margin-top:20px}
+.grid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vid{display:block;text-decoration:none;color:var(--ink)}
+.vid .im{overflow:hidden;background:var(--sand);aspect-ratio:9/16}
+.grid.wide .vid .im{aspect-ratio:16/9}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.vid:hover img{transform:scale(1.04)}
+.vid p{margin-top:10px;font-size:14px;line-height:1.3;color:var(--ink2)}
+.vid p b{display:block;font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.01em;line-height:1;color:var(--ink);margin-bottom:4px}
+.brands{display:flex;flex-wrap:wrap;column-gap:.62em;margin-top:22px;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.2vw,50px);line-height:1.18;letter-spacing:-.015em}
+.brands span{white-space:nowrap}
+.brands sup{font-family:var(--sans);font-size:.38em;font-weight:700;color:var(--clay);vertical-align:1.1em;margin-left:.06em}
 
-/* partners */
-.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.brands span{font-family:var(--serif);font-size:clamp(22px,2vw,30px);padding:8px 18px;border-radius:99px;background:#fff;box-shadow:0 8px 20px -16px rgba(162,81,58,.5)}
-.brands span.p{background:var(--pine);color:var(--honey)}
-.brands span.p::after{content:" ✦";font-size:.6em;vertical-align:.35em}
+/* working together */
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule2)}
+.of{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.of h3{font-family:var(--display);font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:-.015em;line-height:1.05}
+.of p{color:var(--ink2);font-size:15px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(40px,5vw,56px)}
+.fit h3{font-weight:700;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--rule2)}
+.fit li{padding:10px 0;border-bottom:1px solid var(--rule);color:var(--ink2);font-size:16px}
+.fit .n li{color:var(--mute)}
 
-/* work */
-.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-.of{background:#fff;border-radius:24px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
-.of .e{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--c)}
-.of h3{font-size:19px;letter-spacing:-.02em;line-height:1.15}
-.of p{margin-top:6px;color:var(--ink2);font-size:15px}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.fit div{border-radius:24px;padding:24px 26px}
-.fit .y{background:var(--sage2)}
-.fit .n{background:var(--ink);color:#fff}
-.fit h3{font-size:18px;letter-spacing:-.01em}
-.fit ul{margin:10px 0 0;padding-left:20px}
-.fit li{margin-top:4px}
-.fit .n li{color:rgba(255,255,255,.85)}
-
-/* contact */
-.contact{background:var(--pine);color:#fff;border-radius:36px;padding:clamp(36px,6vw,80px);text-align:center;position:relative;overflow:hidden;margin-top:14px}
-.contact::before{content:"";position:absolute;width:560px;height:560px;left:50%;top:-280px;transform:translateX(-50%);background:radial-gradient(circle,rgba(243,213,154,.4),transparent 65%)}
-.contact>*{position:relative}
-.contact .h2{color:#fff}
-.contact .h2 em{color:var(--honey)}
-.contact p{color:rgba(255,255,255,.78);margin:16px auto 0;max-width:540px}
-.contact .mail{display:inline-block;margin-top:28px;font-weight:800;letter-spacing:-.03em;font-size:clamp(22px,3.4vw,44px);color:#fff;text-decoration:none;border-bottom:3px solid var(--honey);padding-bottom:4px;overflow-wrap:anywhere}
-.contact .rep{margin-top:12px;font-size:14px;color:rgba(255,255,255,.7)}
-.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
-.soc a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.1)}
-.soc a:hover{background:rgba(255,255,255,.18)}
+.contact{background:var(--pine);color:var(--cream);margin-top:clamp(48px,6vw,80px);padding:clamp(36px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.contact .h2{color:var(--cream);font-size:clamp(52px,6.6vw,104px)}
+.contact p{margin-top:16px;color:rgba(251,246,239,.75);max-width:440px}
+.contact .mail{display:inline-block;margin-top:clamp(28px,3vw,40px);font-family:var(--display);font-weight:500;font-size:clamp(19px,2.3vw,34px);letter-spacing:-.015em;line-height:1.1;white-space:nowrap;text-decoration:none;color:var(--honey);border-bottom:1px solid rgba(243,213,154,.5);padding-bottom:4px;}
+.contact .rep{margin-top:10px;font-size:14px;color:rgba(251,246,239,.7)}
+.soc{border-top:1px solid rgba(251,246,239,.22)}
+.soc a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(251,246,239,.22);text-decoration:none;font-weight:600;font-size:15px;transition:color .25s}
+.soc a span{color:rgba(251,246,239,.6);font-weight:500}
+.soc a:hover{color:var(--honey)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px var(--gut) 40px;max-width:1280px;margin:0 auto;color:var(--mute);font-size:14px}
-.foot a{color:var(--clay);font-weight:700;text-decoration:none}
+.foot a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--rule2)}
 
 /* reveal */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 
-@media (max-width:980px){
-  .cover{grid-template-columns:1fr;min-height:0}
-  .cover .ph{width:min(380px,86%);order:-1}
-  .nums,.aud{grid-template-columns:1fr 1fr}
-  .two{grid-template-columns:1fr}
-  .series{grid-template-columns:1fr 1fr}
-  .grid{grid-template-columns:repeat(3,1fr)}
-  .grid.wide{grid-template-columns:1fr 1fr}
-  .offers{grid-template-columns:1fr 1fr}
-  .fit{grid-template-columns:1fr}
+@media screen and (max-width:980px){
+  .cover,.head,.about,.contact{grid-template-columns:1fr}
+  .cover .ph{order:-1;max-width:460px}
+  .cover .ph figcaption{position:static;margin-top:8px}
+  .head{align-items:start}
+  .aud{grid-template-columns:1fr}
+  .series,.offers{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num:nth-child(3n+1){padding-left:24px;border-left:1px solid var(--rule)}
+  .num:nth-child(odd){padding-left:0;border-left:0}
 }
-@media (max-width:560px){
+@media screen and (max-width:560px){
   body{font-size:16px}
-  .bar .me span,.bar .acts .ghost{display:none}
-  .bar .btn{padding:9px 14px;font-size:14px}
-  .nums{grid-template-columns:1fr 1fr;gap:10px}
-  .num{padding:18px 16px 16px;border-radius:20px}
-  .num .p{display:none}
-  .aud,.offers{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,1fr)}
+  .bar .mailto{display:none}
+  .bar .me{font-size:21px}
+  .dl{padding:9px 13px;font-size:14px}
+  .cover h1 span+span{padding-left:.3em}
+  .comp div{grid-template-columns:100px 1fr;font-size:14px}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num{padding:20px 14px 18px 0}
+  .num+.num{padding-left:14px}
+  .num:nth-child(odd){padding-left:0}
+  .num span{font-size:15px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid.wide{grid-template-columns:1fr}
-  .contact .mail{font-size:17px}
-  .contact{border-radius:28px}
+  .of,.fit{grid-template-columns:1fr}
+  .of{gap:6px}
 }
 
-/* print: one page per sheet, ready to save as PDF */
+.po{display:none}
+/* print: one page per sheet, A4 or Letter */
 @page{size:A4;margin:0}
 @media print{
   html,body{background:var(--cream)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{font-size:11pt}
+  body{font-size:10pt}
   .bar,.grain,.noprint,.foot{display:none!important}
   .js .rv{opacity:1!important;transform:none!important}
-  .sheet{max-width:none;width:auto;min-height:0;padding:9mm 12mm;break-after:page;page-break-after:always;border:0!important}
-  .sheet:last-of-type{break-after:auto;page-break-after:auto}
   *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
-  .tag,.num,.of,.facts li,.pillars span,.se,.brands span{outline:.25mm solid rgba(194,103,74,.16);outline-offset:-.25mm}
-  .num.hot,.num.sg,.brands span.p{outline:0}
   a{text-decoration:none}
-  .cover{grid-template-columns:1.05fr .95fr;min-height:250mm;gap:10mm}
-  .cover h1{font-size:72pt}
-  .cover .sub{font-size:13pt}
-  .cover .ph{width:100%;order:0}
-  .cover .ph .frame{border-radius:60mm 60mm 8mm 8mm}
-  .cover .ph .sticker{font-size:16pt;left:-4mm}
-  .cover .ph .vf{font-size:9pt;right:-3mm}
-  .h2{font-size:34pt;margin-top:3mm}
-  .lede{font-size:10.5pt;margin-top:4mm}
-  .note{font-size:8pt;margin-top:3mm}
-  .tag{font-size:8pt;padding:1.4mm 3mm}
-  .nums{grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:8mm}
-  .num{padding:6mm 5mm}
-  .num b{font-size:32pt}
-  .num span{font-size:9.5pt;margin-top:2mm}
+  .sheet{max-width:none;width:auto;height:297mm;height:100vh;min-height:0;padding:12mm 13mm 0;display:flex;flex-direction:column;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid;border:0!important}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  .po{display:flex}
+  .pf{margin-top:auto;flex:none;justify-content:space-between;align-items:center;gap:6mm;padding:4mm 0 7mm;border-top:.25mm solid var(--rule2);font-size:7.5pt;font-weight:600;color:var(--mute)}
+  .pf a{color:var(--ink)}
+
+  .h2{font-size:50pt}
+  .head{gap:10mm;grid-template-columns:1.1fr .9fr}
+  .head p{font-size:10.5pt}
+  .note{font-size:7.5pt;margin-top:3mm}
+  .sub{margin-top:11mm;padding-bottom:2.2mm}
+  .sub h3{font-size:17pt}
+  .sub a,.sub span{font-size:8pt}
+
+  .cover{grid-template-columns:.95fr 1.05fr;gap:9mm;align-items:stretch}
+  .cover .ph{display:flex}
+  .cover .ph img{flex:1;height:100%;aspect-ratio:auto!important;min-height:0}
+  .cover h1{font-size:118pt}
+  .cover .line{font-size:16pt;margin-top:9mm}
+  .comp{margin-top:8mm}
+  .comp div{grid-template-columns:22mm 1fr;gap:4mm;padding:3mm 0;font-size:9pt}
+  .cover .ph figcaption{display:none}
+  .strip{gap:3.5mm;margin-top:11mm}
+  .strip img{aspect-ratio:2/3}
+  .strip figcaption{font-size:7.5pt;margin-top:1.5mm}
+
+  .nums{margin-top:10mm}
+  .num{padding:10mm 5mm 9mm 0}
+  .num+.num{padding-left:6mm}
+  .num:nth-child(3n+1){padding-left:0}
+  .num b{font-size:50pt}
+  .num span{font-size:9.8pt;margin-top:3.5mm}
   .num small{font-size:8pt}
-  .num .p{display:block;font-size:6.5pt;padding:.8mm 2mm;right:3mm;top:3mm}
-  .two{grid-template-columns:1fr 1fr;gap:10mm}
-  .about{margin-top:8mm!important;gap:8mm}
-  .about p.big{font-size:15pt;margin-top:5mm}
-  .quote{padding:6mm;border-radius:6mm}
-  .quote p{font-size:20pt}
-  .quote .who{margin-top:3mm;font-size:9pt}
-  .facts{gap:2.5mm;margin-top:4mm}
-  .facts li{padding:3mm 4mm;font-size:9pt;border-radius:4mm}
-  .aud{grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:7mm}
-  .aud div{padding:5mm;border-radius:5mm}
-  .aud h3{font-size:12pt}
-  .aud p{font-size:9pt;margin-top:2mm}
-  .pillars{gap:2mm;margin-top:6mm}
-  .pillars span{font-size:8.5pt;padding:1.8mm 3.4mm}
-  .series{grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:6mm}
-  .se{min-height:26mm;border-radius:4mm;gap:1mm;padding:4mm}
-  .se .e{font-size:15pt}
-  .se b{font-size:10.5pt}
-  .se span,.se small{font-size:8pt}
-  .sh{margin-top:7mm}
-  .sh h3{font-size:15pt}
-  .sh a{font-size:9pt}
-  .grid{grid-template-columns:repeat(6,1fr);gap:3mm;margin-top:4mm}
-  .grid.wide{grid-template-columns:repeat(3,1fr)}
-  .vid{border-radius:3mm}
-  .vid .t{font-size:8pt;left:2mm;right:2mm;bottom:2mm}
-  .vid .v{font-size:7.5pt}
-  .brands{gap:2mm;margin-top:4mm}
-  .brands span{font-size:12pt;padding:1.5mm 4mm}
-  .offers{grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:7mm}
-  .of{padding:4.5mm;gap:3mm;border-radius:5mm}
-  .of .e{width:10mm;height:10mm;font-size:14pt;border-radius:3mm}
-  .of h3{font-size:11pt}
-  .of p{font-size:8.5pt}
-  .fit{grid-template-columns:1fr 1fr;gap:3mm;margin-top:3mm}
-  .fit div{padding:5mm 6mm;border-radius:5mm;font-size:9.5pt}
-  .fit h3{font-size:11.5pt}
-  .contact{margin-top:6mm;padding:8mm;border-radius:8mm}
-  .contact .h2{font-size:26pt}
-  .contact p{font-size:10pt;margin-top:3mm}
-  .contact .mail{font-size:18pt;margin-top:5mm}
+  .about{margin-top:20mm;gap:11mm}
+  .about .rd{font-size:18.5pt}
+  .said{font-size:26pt}
+  .said+small{font-size:8pt;margin-top:2.5mm}
+  .facts{margin-top:8mm}
+  .facts li{padding:4mm 0;font-size:9.8pt}
+
+  .aud{gap:8mm;margin-top:15mm}
+  .aud div{padding-top:4.5mm;border-top-width:.5mm}
+  .aud h3{font-size:18pt}
+  .aud p{font-size:10.2pt;margin-top:3.5mm}
+  .topics{font-size:15pt;margin-top:14mm}
+  .series{column-gap:10mm}
+  .se{padding:8mm 0;gap:1.8mm 4mm}
+  .se b{font-size:16pt}
+  .se small{font-size:7.8pt}
+  .se span{font-size:9.3pt}
+
+  .grid{gap:3.5mm;margin-top:4.5mm}
+  .grid:not(.wide){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid:not(.wide) .vid .im{aspect-ratio:6/5}
+  .grid:not(.wide) .vid img{object-position:50% 30%}
+  .vid p{margin-top:2mm;font-size:8pt}
+  .vid p b{font-size:13pt;margin-bottom:.6mm}
+  .brands{font-size:19pt;margin-top:4.5mm}
+  .brands sup{font-size:7.5pt}
+
+  .offers{margin-top:11mm;column-gap:10mm}
+  .of{padding:4.8mm 0;gap:4mm}
+  .of h3{font-size:14.5pt}
+  .of p{font-size:9.3pt}
+  .fit{margin-top:9mm;gap:10mm}
+  .fit h3{font-size:9.5pt;padding-bottom:2.4mm}
+  .fit li{padding:2.8mm 0;font-size:9.5pt}
+  .contact{margin-top:10mm;padding:11mm 10mm;gap:10mm}
+  .contact .h2{font-size:40pt}
+  .contact p{font-size:9.5pt;margin-top:4mm}
+  .contact .mail{font-size:15pt;margin-top:7mm}
   .contact .rep{font-size:8.5pt}
-  .soc{margin-top:5mm;gap:2mm}
-  .soc a{font-size:8.5pt;padding:2mm 3.5mm}
-  .contact::before{width:120mm;height:120mm;top:-60mm}
+  .soc a{padding:2.4mm 0;font-size:9pt}
 }
-@media print and (max-height:280mm){.sheet{zoom:.92}}
-@media print and (max-height:262mm){.sheet{zoom:.85}}
-@media print and (max-height:245mm){.sheet{zoom:.78}}
-@media print and (max-height:225mm){.sheet{zoom:.7}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -281,8 +277,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--clay);
 <div class="grain" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="me" href="/"><img src="/assets/kit/avatar.jpg" alt="" width="64" height="64">abby neff <span>· brand kit</span></a>
-  <div class="acts"><a class="btn ghost" href="mailto:mimi.taylor@wilhelmina.com?subject=Abby%20Neff%20%E2%80%94%20partnership%20inquiry">get in touch</a><a class="btn" id="pdf" href="/media-kit/abby-neff-brand-kit.pdf" download="Abby Neff brand kit.pdf">download PDF ↓</a></div>
+  <a class="me" href="/">Abby Neff</a>
+  <div class="acts"><a class="mailto" href="mailto:mimi.taylor@wilhelmina.com?subject=Abby%20Neff%20%E2%80%94%20partnership%20inquiry">Email her agent</a><a class="dl" id="pdf" href="/media-kit/abby-neff-brand-kit.pdf" download="Abby-Neff-Brand-Kit.pdf">Download PDF ↓</a></div>
 </header>
 
 <main>
@@ -290,136 +286,151 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--clay);
 <section class="sheet" aria-label="Cover">
   <div class="cover">
     <div>
-      <span class="k">brand kit · <span data-yr>2026</span></span>
-      <h1>Abby<em>Neff.</em></h1>
-      <p class="sub"><b>Beauty made simple.</b> Model, clean beauty creator and trail girl, proving it's okay to be girly and outdoorsy.</p>
-      <div class="hl">
-        <span class="tag"><i>▶</i><b data-yt-s>60.1K</b> on YouTube</span>
-        <span class="tag"><i>🎵</i><b data-tt-f>86.3K</b> on TikTok</span>
-        <span class="tag"><i>🤍</i><b data-tt-l>1M</b> likes</span>
-        <span class="tag"><i>📸</i>Wilhelmina model</span>
-        <span class="tag"><i>🗓️</i>new videos every Sunday</span>
-      </div>
+      <h1><span>Abby</span><span>Neff</span></h1>
+      <p class="line">Model, clean beauty creator and trail girl. Beauty made simple, for women who'd rather be outside.</p>
+      <dl class="comp">
+        <div><dt>Agency</dt><dd>Wilhelmina, 8+ years modeling</dd></div>
+        <div><dt>YouTube</dt><dd><span data-yt-s>60.1K</span> subscribers, new video every Sunday</dd></div>
+        <div><dt>TikTok</dt><dd><span data-tt-f>86.3K</span> followers, <span data-tt-l>1M</span> likes</dd></div>
+        <div><dt>Instagram</dt><dd>@abby.neff</dd></div>
+        <div><dt>Covers</dt><dd>Makeup, skincare, hair, hiking, athleisure</dd></div>
+        <div><dt>Brand kit</dt><dd><span data-yr>2026</span></dd></div>
+      </dl>
     </div>
-    <div class="ph">
-      <div class="frame"><img src="/assets/kit/abby.jpg" alt="Abby Neff smiling, hand resting under her chin" width="720" height="800" fetchpriority="high"></div>
-      <span class="sticker">@abbyneff</span>
-      <span class="vf">📸 Wilhelmina</span>
-    </div>
+    <figure class="ph" style="margin:0"><img src="/assets/kit/abby.jpg" alt="Abby Neff smiling, hand resting under her chin" width="720" height="800" fetchpriority="high"><figcaption>Abby, 2026</figcaption></figure>
   </div>
+  <div class="strip">
+    <figure><img src="/assets/kit/sh_8hpaEBnSG_0.jpg" alt="Abby in the makeup chair on set" width="360" height="640"><figcaption>On set</figcaption></figure>
+    <figure><img src="/assets/kit/sh_FQ82KwysvFI.jpg" alt="Abby applying lip liner on a hiking trail" width="360" height="640"><figcaption>On the trail</figcaption></figure>
+    <figure><img src="/assets/kit/sh_v5mjo9OcrdI.jpg" alt="Close-up profile of Abby's glowing skin" width="360" height="640"><figcaption>Skin first</figcaption></figure>
+    <figure><img src="/assets/kit/sh_pwwzsm8t_UY.jpg" alt="Abby curling her hair with a flat iron" width="360" height="640"><figcaption>Five-minute hair</figcaption></figure>
+  </div>
+  <div class="pf po"><span>Partnerships and bookings: <a href="mailto:mimi.taylor@wilhelmina.com">mimi.taylor@wilhelmina.com</a></span><a href="https://abbyneff.co">abbyneff.co</a></div>
 </section>
 
-<!-- 2 · numbers + about -->
+<!-- 2 · reach + about -->
 <section class="sheet" aria-labelledby="h-num">
-  <span class="tag rv"><i>📈</i>the numbers</span>
-  <h2 class="h2 rv" id="h-num">Simple routines, <em>real reach.</em></h2>
-  <div class="nums">
-    <div class="num hot rv"><span class="p">YouTube</span><b data-yt-s>60.1K</b><span>YouTube subscribers</span><small>361 videos · new every Sunday</small></div>
-    <div class="num rv"><span class="p">TikTok</span><b data-tt-f>86.3K</b><span>TikTok followers</span><small>@abby.neff</small></div>
-    <div class="num rv"><span class="p">TikTok</span><b data-tt-l>1M</b><span>likes on TikTok</span><small>across 1,000+ videos</small></div>
-    <div class="num rv"><span class="p">Shorts</span><b>363K</b><span>views on her top Short</span><small>“messy is more fun”</small></div>
-    <div class="num rv"><span class="p">Shorts</span><b>882K</b><span>views on her latest 48 Shorts</span><small>2 passed 100K</small></div>
-    <div class="num sg rv"><span class="p">long-form</span><b>77K</b><span>views on her top recent video</span><small>“I tested viral hair growth tips”</small></div>
+  <div class="head">
+    <h2 class="h2 rv" id="h-num">Reach</h2>
+    <p class="rv">Short routines travel. Her Shorts and TikToks find new viewers every week, and her Sunday uploads keep them.</p>
   </div>
-  <p class="note rv" id="asof">Figures as of 15 December 2026. TikTok numbers on this page update live. Instagram (@abby.neff) and full audience demographics available on request.</p>
+  <div class="nums">
+    <div class="num rv"><b data-yt-s>60.1K</b><span>YouTube subscribers</span><small>361 videos, new every Sunday</small></div>
+    <div class="num rv"><b data-tt-f>86.3K</b><span>TikTok followers</span><small>@abby.neff</small></div>
+    <div class="num rv"><b data-tt-l>1M</b><span>TikTok likes</span><small>across 1,000+ videos</small></div>
+    <div class="num rv"><b>363K</b><span>views on her top Short</span><small>“messy is more fun”</small></div>
+    <div class="num rv"><b>882K</b><span>views on her last 48 Shorts</span><small>two passed 100K</small></div>
+    <div class="num rv"><b>77K</b><span>views on her top recent video</span><small>“I tested viral hair growth tips”</small></div>
+  </div>
+  <p class="note rv" id="asof">Figures as of <span data-asof>15 December 2026</span>.<span class="noprint"> TikTok numbers on this page update live.</span> Instagram stats and full audience demographics on request.</p>
 
-  <div class="two about" style="margin-top:clamp(56px,7vw,96px)">
+  <div class="about">
+    <p class="rd rv">Abby has spent <b>eight years as a model</b>, sitting in makeup chairs and learning the real secrets. Now she shares them: a no-makeup face in five minutes, honest reviews, and skin that still glows after a <b>70-mile day on the trail.</b></p>
     <div class="rv">
-      <span class="tag"><i>🤍</i>who she is</span>
-      <p class="big">Abby has spent <b>8+ years as a model</b>, sitting in makeup chairs and learning the real secrets. Now she shares them: <em>no-makeup makeup</em> in five minutes, honest reviews, and glowy skin that survives a <b>70-mile day on the trail.</b></p>
-    </div>
-    <div class="rv">
-      <div class="quote"><p>“messy is more fun. less is more. 5 minutes is all you need.”</p><div class="who"><img src="/assets/kit/avatar.jpg" alt="" width="64" height="64">Abby, her 363K-view Short</div></div>
+      <p class="said">“messy is more fun. less is more. 5 minutes is all you need.”</p>
+      <small>Abby, in her 363K-view Short</small>
       <ul class="facts">
-        <li><i>📸</i><span>A working model with Wilhelmina, so she knows what reads on camera, and how to make a product look as good as it is.</span></li>
-        <li><i>🧴</i><span>Honest reviews across Sephora, Ulta, drugstore and luxury, plus clean and non-toxic swaps.</span></li>
-        <li><i>🏔️</i><span>Takes beauty outdoors: backpacking routines in a ziplock, trail lips and her own hiking club.</span></li>
+        <li><b>A working model.</b> She knows what reads on camera, and how to make a product look as good as it is.</li>
+        <li><b>Honest reviews.</b> Sephora, Ulta, drugstore and luxury, plus clean and non-toxic swaps.</li>
+        <li><b>Beauty outdoors.</b> Backpacking routines in a ziplock, trail lips and her own hiking club.</li>
       </ul>
     </div>
   </div>
+  <div class="pf po"><span>Abby Neff, brand kit <span data-yr>2026</span></span><span>abbyneff.co &nbsp; 2 / 5</span></div>
 </section>
 
 <!-- 3 · audience + content -->
 <section class="sheet" aria-labelledby="h-aud">
-  <span class="tag rv"><i>🧡</i>her audience</span>
-  <h2 class="h2 rv" id="h-aud">Women who want to look good <em>without trying too hard.</em></h2>
-  <p class="lede rv">They come to Abby for routines they can actually do on a Tuesday, products that are worth the money, and a model's tricks without the model's makeup bag. They stay because she's real about what works.</p>
+  <div class="head">
+    <h2 class="h2 rv" id="h-aud">Who watches</h2>
+    <p class="rv">Women who want to look good without trying too hard. They come for routines they can do on a Tuesday and products worth the money. They stay because she's straight with them about what works.</p>
+  </div>
   <div class="aud">
-    <div class="rv" style="--c:var(--blush)"><h3>They want it simple</h3><p>Her best performers are the shortest routines: 5-minute faces, 10-product edits, one-step hair.</p></div>
-    <div class="rv" style="--c:var(--honey)"><h3>They shop her picks</h3><p>Every routine links out to her ShopMy storefront. “Not an ad btw” is a phrase her audience knows, and partnerships are always labelled.</p></div>
-    <div class="rv" style="--c:var(--sage2)"><h3>They get outside</h3><p>Hiking, athleisure and travel content brings in an audience most beauty creators can't reach.</p></div>
+    <div class="rv"><h3>They want it simple</h3><p>Her best performers are the shortest routines: five-minute faces, ten-product edits, one-step hair.</p></div>
+    <div class="rv"><h3>They shop her picks</h3><p>Every routine links to her ShopMy storefront. “Not an ad btw” is a line her audience knows, and paid work is always labelled.</p></div>
+    <div class="rv"><h3>They get outside</h3><p>Hiking, athleisure and travel videos reach an audience most beauty creators never see.</p></div>
   </div>
-  <div class="pillars rv"><span>🤍 no-makeup makeup</span><span>🌿 clean & non-toxic beauty</span><span>🧴 skincare</span><span>💇‍♀️ hair</span><span>🏔️ hiking & outdoors</span><span>👟 athleisure & fashion</span><span>☀️ wellness</span><span>📸 life as a model</span></div>
+  <p class="topics rv">No-makeup makeup <i>/</i> clean beauty <i>/</i> skincare <i>/</i> hair <i>/</i> hiking <i>/</i> athleisure <i>/</i> wellness <i>/</i> life as a model</p>
 
-  <div class="sh rv"><h3>Series that keep people <em>coming back</em></h3></div>
+  <div class="sub rv"><h3>Series</h3><span>What people come back for</span></div>
   <div class="series">
-    <div class="se rv" style="--c:var(--cream2)"><span class="e">🤍</span><small>signature</small><b>no makeup makeup</b><span>the only 10 products you need</span></div>
-    <div class="se rv" style="--c:var(--blush)"><span class="e">🏆</span><small>updated yearly</small><b>holy grails</b><span>the ultimate list</span></div>
-    <div class="se rv" style="--c:var(--honey)"><span class="e">⏱️</span><small>timed tutorials</small><b>5-minute face</b><span>can she do it in 3?</span></div>
-    <div class="se rv" style="--c:var(--sage2)"><span class="e">🧴</span><small>science backed</small><b>skincare that works</b><span>AM, PM and body</span></div>
-    <div class="se rv" style="--c:var(--sand)"><span class="e">⚖️</span><small>wear tests</small><b>luxury vs drugstore</b><span>12-hour tests & dupes</span></div>
-    <div class="se rv" style="--c:#F6DCCF"><span class="e">💇‍♀️</span><small>low heat</small><b>easy hair</b><span>5-minute waves & blowouts</span></div>
-    <div class="se rv" style="--c:#C9D1B8"><span class="e">🥾</span><small>girly & outdoorsy</small><b>on the trail</b><span>backpacking & 70-mile days</span></div>
-    <div class="se rv" style="--c:#fff"><span class="e">📸</span><small>behind the scenes</small><b>a model's life</b><span>days on set, call times</span></div>
+    <div class="se rv"><b>No makeup makeup</b><small>Signature</small><span>The only ten products you need.</span></div>
+    <div class="se rv"><b>Holy grails</b><small>Every year</small><span>The products she'd buy again tomorrow.</span></div>
+    <div class="se rv"><b>Five-minute face</b><small>Timed</small><span>A full face against the clock. Can she do it in three?</span></div>
+    <div class="se rv"><b>Skincare that works</b><small>Routines</small><span>Morning, night and body, with the science behind it.</span></div>
+    <div class="se rv"><b>Luxury vs drugstore</b><small>Wear tests</small><span>Twelve-hour tests and the dupes that hold up.</span></div>
+    <div class="se rv"><b>Easy hair</b><small>Low heat</small><span>Five-minute waves and at-home blowouts.</span></div>
+    <div class="se rv"><b>On the trail</b><small>Outdoors</small><span>Backpacking routines and 70-mile days.</span></div>
+    <div class="se rv"><b>A model's life</b><small>Behind the scenes</small><span>Days on set, call times and what happens in the chair.</span></div>
   </div>
+  <div class="pf po"><span>Abby Neff, brand kit <span data-yr>2026</span></span><span>abbyneff.co &nbsp; 3 / 5</span></div>
 </section>
 
-<!-- 4 · proof -->
+<!-- 4 · on video -->
 <section class="sheet" aria-labelledby="h-proof">
-  <span class="tag rv"><i>🔥</i>what performs</span>
-  <h2 class="h2 rv" id="h-proof">The receipts, <em>on video.</em></h2>
-  <div class="sh rv"><h3>Top Shorts</h3><a href="https://www.youtube.com/@abbyneff/shorts" target="_blank" rel="noopener">@abbyneff on YouTube ↗</a></div>
+  <div class="head">
+    <h2 class="h2 rv" id="h-proof">On video</h2>
+    <p class="rv">A few of the videos that did best. Every one is a real routine with real products, filmed in her bathroom or on a trail.</p>
+  </div>
+  <div class="sub rv" style="margin-top:clamp(36px,4vw,56px)"><h3>Top Shorts</h3><a href="https://www.youtube.com/@abbyneff/shorts" target="_blank" rel="noopener">@abbyneff on YouTube ↗</a></div>
   <div class="grid">
-    <a class="vid rv" href="https://www.youtube.com/shorts/pwwzsm8t_UY" target="_blank" rel="noopener"><img src="/assets/kit/sh_pwwzsm8t_UY.jpg" alt="" loading="lazy"><span class="v">▶ 363K</span><span class="t">the 5-minute messy hair</span></a>
-    <a class="vid rv" href="https://www.youtube.com/shorts/Cp6LyqIK2ks" target="_blank" rel="noopener"><img src="/assets/kit/sh_Cp6LyqIK2ks.jpg" alt="" loading="lazy"><span class="v">▶ 106K</span><span class="t">over-lined lips are out</span></a>
-    <a class="vid rv" href="https://www.youtube.com/shorts/v5mjo9OcrdI" target="_blank" rel="noopener"><img src="/assets/kit/sh_v5mjo9OcrdI.jpg" alt="" loading="lazy"><span class="v">▶ 20K</span><span class="t">glass skin 101</span></a>
-    <a class="vid rv" href="https://www.youtube.com/shorts/ywp4OM2lcDk" target="_blank" rel="noopener"><img src="/assets/kit/sh_ywp4OM2lcDk.jpg" alt="" loading="lazy"><span class="v">▶ 20K</span><span class="t">Westman Atelier foundation</span></a>
-    <a class="vid rv" href="https://www.youtube.com/shorts/ZOC-6Sj4yO0" target="_blank" rel="noopener"><img src="/assets/kit/sh_ZOC-6Sj4yO0.jpg" alt="" loading="lazy"><span class="v">▶ 19K</span><span class="t">ILIA skin tint & concealer</span></a>
-    <a class="vid rv" href="https://www.youtube.com/shorts/PS13GWYYl9w" target="_blank" rel="noopener"><img src="/assets/kit/sh_PS13GWYYl9w.jpg" alt="" loading="lazy"><span class="v">▶ 18K</span><span class="t">10 things worth the money</span></a>
+    <a class="vid rv" href="https://www.youtube.com/shorts/pwwzsm8t_UY" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/sh_pwwzsm8t_UY.jpg" alt="" width="360" height="640"></div><p><b>363K</b>The five-minute messy hair</p></a>
+    <a class="vid rv" href="https://www.youtube.com/shorts/Cp6LyqIK2ks" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/sh_Cp6LyqIK2ks.jpg" alt="" width="360" height="640"></div><p><b>106K</b>Over-lined lips are out</p></a>
+    <a class="vid rv" href="https://www.youtube.com/shorts/v5mjo9OcrdI" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/sh_v5mjo9OcrdI.jpg" alt="" width="360" height="640"></div><p><b>20K</b>Glass skin 101</p></a>
+    <a class="vid rv" href="https://www.youtube.com/shorts/ywp4OM2lcDk" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/sh_ywp4OM2lcDk.jpg" alt="" width="360" height="640"></div><p><b>20K</b>Westman Atelier foundation</p></a>
+    <a class="vid rv" href="https://www.youtube.com/shorts/ZOC-6Sj4yO0" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/sh_ZOC-6Sj4yO0.jpg" alt="" width="360" height="640"></div><p><b>19K</b>ILIA skin tint and concealer</p></a>
+    <a class="vid rv" href="https://www.youtube.com/shorts/PS13GWYYl9w" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/sh_PS13GWYYl9w.jpg" alt="" width="360" height="640"></div><p><b>18K</b>Ten things worth the money</p></a>
   </div>
-  <div class="sh rv"><h3>Long-form on YouTube</h3><a href="https://www.youtube.com/@abbyneff/videos" target="_blank" rel="noopener">every Sunday ↗</a></div>
+  <div class="sub rv"><h3>Long-form</h3><a href="https://www.youtube.com/@abbyneff/videos" target="_blank" rel="noopener">Every Sunday ↗</a></div>
   <div class="grid wide">
-    <a class="vid rv" href="https://www.youtube.com/watch?v=SkjZdEQb2Yk" target="_blank" rel="noopener"><img src="/assets/kit/yt_SkjZdEQb2Yk.jpg" alt="" loading="lazy"><span class="v">▶ 77K</span><span class="t">I tested viral hair growth tips</span></a>
-    <a class="vid rv" href="https://www.youtube.com/watch?v=qwYG_m8bYQg" target="_blank" rel="noopener"><img src="/assets/kit/yt_qwYG_m8bYQg.jpg" alt="" loading="lazy"><span class="v">▶ 48K</span><span class="t">updated ultimate holy grails</span></a>
-    <a class="vid rv" href="https://www.youtube.com/watch?v=-fXJBfUBqdQ" target="_blank" rel="noopener"><img src="/assets/kit/yt_-fXJBfUBqdQ.jpg" alt="" loading="lazy"><span class="v">▶ 23K</span><span class="t">clean girl makeup: all ILIA</span></a>
+    <a class="vid rv" href="https://www.youtube.com/watch?v=SkjZdEQb2Yk" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/yt_SkjZdEQb2Yk.jpg" alt="" width="640" height="360"></div><p><b>77K</b>I tested viral hair growth tips</p></a>
+    <a class="vid rv" href="https://www.youtube.com/watch?v=qwYG_m8bYQg" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/yt_qwYG_m8bYQg.jpg" alt="" width="640" height="360"></div><p><b>48K</b>Updated ultimate holy grails</p></a>
+    <a class="vid rv" href="https://www.youtube.com/watch?v=-fXJBfUBqdQ" target="_blank" rel="noopener"><div class="im"><img src="/assets/kit/yt_-fXJBfUBqdQ.jpg" alt="" width="640" height="360"></div><p><b>23K</b>Clean girl makeup, all ILIA</p></a>
   </div>
-  <div class="sh rv"><h3>Partners & brands in her routine</h3><span class="note" style="margin:0">✦ paid partnership</span></div>
-  <div class="brands rv"><span class="p">Vuori</span><span class="p">Athleta</span><span>Westman Atelier</span><span>ILIA</span><span>Gisou</span><span>T3</span><span>MERIT</span><span>Ole Henriksen</span><span>Tatcha</span><span>rhode</span><span>Primally Pure</span><span>EADEM</span></div>
+  <div class="sub rv"><h3>Partners</h3><span>* paid partnership</span></div>
+  <p class="brands rv"><span>Vuori<sup>*</sup></span> <span>Athleta<sup>*</sup></span> <span>Westman Atelier</span> <span>ILIA</span> <span>Gisou</span> <span>T3</span> <span>MERIT</span> <span>Ole Henriksen</span> <span>Tatcha</span> <span>rhode</span> <span>Primally Pure</span> <span>EADEM</span></p>
+  <div class="pf po"><span>Abby Neff, brand kit <span data-yr>2026</span></span><span>abbyneff.co &nbsp; 4 / 5</span></div>
 </section>
 
-<!-- 5 · work together -->
+<!-- 5 · working together -->
 <section class="sheet" aria-labelledby="h-work">
-  <span class="tag rv"><i>💼</i>work with her</span>
-  <h2 class="h2 rv" id="h-work">Let's make it <em>glow.</em></h2>
+  <div class="head">
+    <h2 class="h2 rv" id="h-work">Working together</h2>
+    <p class="rv">She only works with products she'd use anyway, so they show up the way she really uses them.</p>
+  </div>
   <div class="offers">
-    <div class="of rv"><span class="e" style="--c:var(--blush)">🎬</span><div><h3>YouTube integrations</h3><p>A dedicated video or a segment inside her Sunday upload, with links in the description.</p></div></div>
-    <div class="of rv"><span class="e" style="--c:var(--honey)">📱</span><div><h3>TikTok, Shorts & Reels</h3><p>Your product in her real routine: a 5-minute face, a GRWM, a trail day.</p></div></div>
-    <div class="of rv"><span class="e" style="--c:var(--sage2)">🎨</span><div><h3>UGC</h3><p>Model-quality content for your own channels and paid ads.</p></div></div>
-    <div class="of rv"><span class="e" style="--c:var(--sand)">🛍️</span><div><h3>Affiliate & ShopMy</h3><p>Long-term placement in her storefront and the routines that link to it.</p></div></div>
-    <div class="of rv"><span class="e" style="--c:#F6DCCF">📸</span><div><h3>Modeling</h3><p>Campaigns, editorial and e-commerce, booked through Wilhelmina.</p></div></div>
-    <div class="of rv"><span class="e" style="--c:#C9D1B8">🥾</span><div><h3>Events & activations</h3><p>Launches, PR trips and hiking club meetups with her community.</p></div></div>
+    <div class="of rv"><h3>YouTube integrations</h3><p>A dedicated video or a segment inside her Sunday upload, with links in the description.</p></div>
+    <div class="of rv"><h3>TikTok, Shorts and Reels</h3><p>Your product in her real routine: a five-minute face, a get-ready-with-me, a trail day.</p></div>
+    <div class="of rv"><h3>UGC</h3><p>Model-quality content for your own channels and paid ads.</p></div>
+    <div class="of rv"><h3>Affiliate and ShopMy</h3><p>Long-term placement in her storefront and the routines that link to it.</p></div>
+    <div class="of rv"><h3>Modeling</h3><p>Campaigns, editorial and e-commerce, booked through Wilhelmina.</p></div>
+    <div class="of rv"><h3>Events</h3><p>Launches, press trips and hiking club meetups with her community.</p></div>
   </div>
   <div class="fit">
-    <div class="y rv"><h3>A great fit 🌿</h3><ul><li>Clean & non-toxic beauty, skincare and haircare</li><li>Athleisure, outdoor and travel brands</li><li>Wellness products she'd use anyway</li></ul></div>
-    <div class="n rv"><h3>Not a fit</h3><ul><li>Products she wouldn't use herself</li><li>Unlabelled ads: partnerships are always disclosed</li><li>Anything that needs faked results</li></ul></div>
+    <div class="y rv"><h3>Good fit</h3><ul><li>Clean and non-toxic beauty, skincare and haircare</li><li>Athleisure, outdoor and travel brands</li><li>Wellness products she'd use anyway</li></ul></div>
+    <div class="n rv"><h3>Not a fit</h3><ul><li>Products she wouldn't use herself</li><li>Unlabelled ads. Paid work is always disclosed.</li><li>Anything that needs faked results</li></ul></div>
   </div>
   <div class="contact rv">
-    <span class="tag" style="background:rgba(255,255,255,.1);color:#fff;box-shadow:none"><i>💌</i>say hi</span>
-    <h2 class="h2">Rates & packages <em>on request.</em></h2>
-    <p>Tell us about your brand, your timeline and what you have in mind. You'll hear back with options.</p>
-    <a class="mail" href="mailto:mimi.taylor@wilhelmina.com?subject=Abby%20Neff%20%E2%80%94%20partnership%20inquiry">mimi.taylor@wilhelmina.com</a>
-    <p class="rep">Partnerships and bookings: Mimi Taylor, Wilhelmina</p>
-    <div class="soc">
-      <a href="https://www.youtube.com/@abbyneff" target="_blank" rel="noopener">YouTube · @abbyneff</a>
-      <a href="https://www.tiktok.com/@abby.neff" target="_blank" rel="noopener">TikTok · @abby.neff</a>
-      <a href="https://www.instagram.com/abby.neff/" target="_blank" rel="noopener">Instagram · @abby.neff</a>
-      <a href="https://shopmy.us/abbyneff" target="_blank" rel="noopener">ShopMy · her favourites</a>
-      <a href="https://abbyneff.co/">abbyneff.co</a>
+    <div>
+      <h2 class="h2">Rates on request</h2>
+      <p>Send your brand, your timeline and what you have in mind. You'll hear back with options.</p>
+      <a class="mail" href="mailto:mimi.taylor@wilhelmina.com?subject=Abby%20Neff%20%E2%80%94%20partnership%20inquiry">mimi.taylor@wilhelmina.com</a>
+      <p class="rep">Mimi Taylor, Wilhelmina. Partnerships and bookings.</p>
+    </div>
+    <div>
+      <div class="soc">
+        <a href="https://www.youtube.com/@abbyneff" target="_blank" rel="noopener">YouTube <span>@abbyneff</span></a>
+        <a href="https://www.tiktok.com/@abby.neff" target="_blank" rel="noopener">TikTok <span>@abby.neff</span></a>
+        <a href="https://www.instagram.com/abby.neff/" target="_blank" rel="noopener">Instagram <span>@abby.neff</span></a>
+        <a href="https://shopmy.us/abbyneff" target="_blank" rel="noopener">ShopMy <span>her favourites</span></a>
+        <a href="https://abbyneff.co/">Website <span>abbyneff.co</span></a>
+      </div>
     </div>
   </div>
+  <div class="pf po"><span>Abby Neff, brand kit <span data-yr>2026</span></span><span>abbyneff.co &nbsp; 5 / 5</span></div>
 </section>
 </main>
-<footer class="foot"><span>© <span data-yr>2026</span> Abby Neff · brand kit</span><a href="/">← back to abbyneff.co</a></footer>
+<footer class="foot"><span>© <span data-yr>2026</span> Abby Neff</span><a href="/">Back to abbyneff.co</a></footer>
 
 <script>
 (() => {
@@ -436,7 +447,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--clay);
     if (!F || !F.tiktok) return;
     set('[data-tt-f]', F.tiktok.followers); set('[data-tt-l]', F.tiktok.likes);
     const d = new Date(F.updated);
-    $('#asof').textContent = `TikTok figures are live, last refreshed ${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}. Instagram (@abby.neff) and full audience demographics available on request.`;
+    $('[data-asof]').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   }).catch(() => {});
 })();
 </script>
