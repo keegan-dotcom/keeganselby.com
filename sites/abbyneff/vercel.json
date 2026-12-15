@@ -1,14 +1,84 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.abbyneff.co" }], "destination": "https://abbyneff.co/:path*", "permanent": true },
-    { "source": "/:path*", "has": [{ "type": "host", "value": "abbyneff.shop" }], "destination": "https://shopmy.us/abbyneff", "permanent": false },
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.abbyneff.shop" }], "destination": "https://shopmy.us/abbyneff", "permanent": false },
-    { "source": "/shop", "destination": "https://shopmy.us/abbyneff", "permanent": false },
-    { "source": "/kit", "destination": "/media-kit/", "permanent": false },
-    { "source": "/brand-kit", "destination": "/media-kit/", "permanent": false }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.abbyneff.co"
+        }
+      ],
+      "destination": "https://abbyneff.co/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "abbyneff.shop"
+        }
+      ],
+      "destination": "https://shopmy.us/abbyneff",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.abbyneff.shop"
+        }
+      ],
+      "destination": "https://shopmy.us/abbyneff",
+      "permanent": false
+    },
+    {
+      "source": "/shop",
+      "destination": "https://shopmy.us/abbyneff",
+      "permanent": false
+    },
+    {
+      "source": "/kit",
+      "destination": "/media-kit/",
+      "permanent": false
+    },
+    {
+      "source": "/brand-kit",
+      "destination": "/media-kit/",
+      "permanent": false
+    },
+    {
+      "source": "/link",
+      "destination": "/links",
+      "permanent": false
+    },
+    {
+      "source": "/bio",
+      "destination": "/links",
+      "permanent": false
+    },
+    {
+      "source": "/amazon",
+      "destination": "https://www.amazon.com/shop/abby.neff",
+      "permanent": false
+    },
+    {
+      "source": "/hike",
+      "destination": "https://highmaintenancehikingclub.com/",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "cache-control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ]
 }
